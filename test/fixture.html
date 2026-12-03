@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UISnipe test page</title>
+<style>
+  body { margin: 0; font: 16px/1.5 Helvetica, Arial, sans-serif; color: #1d1d1f; background: #f5f5f7; }
+  /* The inner box covers the whole header, so a plain click can never pick the header. */
+  header.nav { background: #fff; border-bottom: 1px solid #ddd; }
+  .inner { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 24px; }
+  .brand { font-weight: 700; letter-spacing: 0.04em; }
+  .links { display: flex; gap: 20px; }
+  .links a { color: #333; text-decoration: none; }
+  .menu { position: relative; }
+  /* A closed menu: it holds links, but its box is 0 px high and clips them. */
+  .menu-panel { position: absolute; top: 100%; left: 0; width: 200px; height: 0; overflow: hidden; background: #fff; }
+  .menu-panel a { display: block; padding: 8px 12px; }
+  h1 { font-size: 40px; letter-spacing: -0.02em; margin: 48px 24px 24px; }
+  .card { --unused-a: 1px; --unused-b: 2px; --radius: 16px; border-radius: var(--radius);
+    width: 320px; margin: 0 24px; padding: 24px; background: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+  .card img { width: 32px; height: 32px; display: block; }
+  .card h3 { margin: 12px 0 4px; font-size: 20px; }
+  .card .price { font-size: 36px; font-weight: 700; }
+  .card .price::after { content: "/mo"; font-size: 14px; font-weight: 400; color: #888; margin-left: 4px; }
+  .card ul { padding-left: 18px; color: #444; }
+  .card input { display: block; width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 8px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+  .card .cta { display: block; text-align: center; padding: 12px; border-radius: 10px; background: #6841c2; color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="inner">
+    <div class="brand">ACME</div>
+    <nav class="links">
+      <a href="/docs">Docs</a>
+      <span class="menu"><a href="/products">Products</a><div class="menu-panel"><a href="/p1">Hidden product one</a><a href="/p2">Hidden product two</a></div></span>
+      <a href="/pricing">Pricing</a>
+    </nav>
+  </div>
+</header>
+<h1>Simple pricing</h1>
+<div class="card" id="pro" data-plan="pro">
+  <img src="logo.svg" alt="">
+  <h3>Pro</h3>
+  <div class="price">$20</div>
+  <ul><li>Unlimited snipes</li><li>Priority support</li></ul>
+  <input name="code" placeholder="Promo code">
+  <a class="cta" href="/buy?plan=pro" onclick="return false">Get Pro</a>
+</div>
+</body>
+</html>

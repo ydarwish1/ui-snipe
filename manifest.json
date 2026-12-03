@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "UISnipe",
+  "description": "Snipe any part of a web page and copy its real HTML and CSS as web-capture JSON, ready to paste into Claude.",
+  "version": "1.0.0",
+  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
+  "action": {
+    "default_title": "UISnipe - click to start or stop sniping",
+    "default_icon": { "16": "icon16.png", "32": "icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "web_accessible_resources": [
+    { "resources": ["fonts/*.woff2"], "matches": ["<all_urls>"] }
+  ]
+}

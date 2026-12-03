@@ -1,0 +1,12 @@
+{
+  "name": "uisnipe-test",
+  "private": true,
+  "description": "End-to-end test for the UISnipe Chrome extension, in real Chromium.",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "test": "node e2e.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
